@@ -1,0 +1,10 @@
+lifecycle: The pipeline at inference time
+main: text tok ids emb blocks probs sample
+text   start   Text
+tok    active  Tokenizer
+ids    active  Token IDs
+emb    active  Embeddings | + position info
+blocks active  N × Transformer blocks | self-attention + feed-forward
+probs  active  Logits over vocabulary | softmax → probabilities
+sample success Sampling | temperature, top-p → next token
+sample ~> ids : append & repeat

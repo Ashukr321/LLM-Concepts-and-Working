@@ -14,6 +14,13 @@ A practical guide to Large Language Models for software engineers: what they are
 
 ## Contents
 
+<a href="diagrams/svg/mindmap-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/svg/mindmap-dark.svg">
+  <img src="diagrams/svg/mindmap-light.svg" alt="Map of the guide: Start here (chapters 1 to 3), How it works inside (deep dives 4 to 10) and In practice (deep dives 11 to 15). Every chapter is linked in the tables below.">
+</picture></a>
+
+Every chapter in the map is linked in the tables below.
+
 | # | Topic | What you'll learn |
 |---|---|---|
 | 1 | [LLM Fundamentals](docs/01-llm-fundamentals.md) | What an LLM is, how it works (tokens, Transformer, attention, training), real-world applications, famous LLMs in the market, and how software engineers can use them (APIs, RAG, tools, agents, production checklist) |
@@ -44,6 +51,18 @@ A practical guide to Large Language Models for software engineers: what they are
 3. Read **11 → 15** for efficiency, evaluation, limitations, and real-world applications.
 4. Keep **Key Terminology** open as a reference.
 5. Practice with **Interview Questions** (each deep dive also ends with its own questions).
+
+## Diagrams
+
+The flow diagrams and the map above are made with [Archify](https://github.com/tt-a1i/archify) (Apache-2.0). Archify's [LICENSE](diagrams/svg/ARCHIFY-LICENSE) and [NOTICE](diagrams/svg/ARCHIFY-NOTICE) are kept next to the SVGs, together with the [license](diagrams/svg/JetBrainsMono-OFL.txt) of the embedded JetBrains Mono font. The circular decoder loop is drawn by `diagrams/build.mjs` in Archify's colors and font, because Archify has no circular layout.
+
+To change a diagram, edit its text source in `diagrams/src/`, then rebuild. Archify is not a dependency: clone it anywhere and pass its path. Exporting needs Chrome or Chromium.
+
+```sh
+git clone --depth 1 https://github.com/tt-a1i/archify ../archify
+node diagrams/build.mjs ../archify
+node --test diagrams/
+```
 
 ## License
 

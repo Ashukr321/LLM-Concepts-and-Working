@@ -1,6 +1,14 @@
 # How LLMs Are Trained
 
-```mermaid
+<a href="../diagrams/svg/07-training-pipeline-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/07-training-pipeline-dark.svg">
+  <img src="../diagrams/svg/07-training-pipeline-light.svg" alt="How LLMs are trained: Raw data → Data pipeline → Pre-training → SFT → Preference tuning → Reasoning RL → Safety evals">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart LR
     A[Raw data<br/>web, books, code] --> B[Data pipeline<br/>filter, dedup, mix]
     B --> C[Pre-training<br/>next-token prediction]
@@ -11,6 +19,8 @@ flowchart LR
     G --> H[Chat / assistant model]
     H --> I[Safety evals<br/>red teaming]
 ```
+
+</details>
 
 ---
 

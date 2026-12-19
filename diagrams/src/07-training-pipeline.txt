@@ -1,0 +1,9 @@
+lifecycle: How LLMs are trained
+main: raw pipe pre sft pref rl safety
+raw    start   Raw data | web, books, code
+pipe   active  Data pipeline | filter, dedup, mix
+pre    active  Pre-training | next-token prediction → base model
+sft    active  SFT | instruction tuning
+pref   active  Preference tuning | RLHF / DPO / RLAIF
+rl     active  Reasoning RL | verifiable rewards → chat / assistant model
+safety success Safety evals | red teaming

@@ -1,0 +1,9 @@
+cycle: Decoder-only generation loop
+center Autoregressive | one token at a time
+main: seq emb dec logits next
+seq    start  "The cat sat"
+emb    active Embeddings + RoPE
+dec    active N × decoder blocks | causal self-attention + FFN
+logits active Logits for next token
+next   active 'on' | next token
+next ~> seq : appended, repeat

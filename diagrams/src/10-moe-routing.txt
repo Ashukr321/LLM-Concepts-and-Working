@@ -1,0 +1,15 @@
+lifecycle: Mixture of Experts routing
+main: tok router e2 sum out
+tok    start    Token vector after attention
+router decision Router
+e2     active   Expert 2 FFN
+e5     active   Expert 5 FFN
+e1     neutral  Expert 1
+e3     neutral  Expert 3 ... N
+sum    active   Weighted sum
+out    success  Output to next layer
+router > e2 : weight 0.7
+router > e5 : weight 0.3
+router ~> e1 : not used
+router ~> e3 : not used
+e5 > sum

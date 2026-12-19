@@ -1,0 +1,9 @@
+lifecycle: RAG flow
+main: q embed db topk prompt llm answer
+q      start   User question
+embed  active  Embed question
+db     active  Vector DB | similarity search
+topk   active  Top-k chunks
+prompt active  Prompt | instructions + retrieved chunks + question
+llm    active  LLM
+answer success Grounded answer | + citations

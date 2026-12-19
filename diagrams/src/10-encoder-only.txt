@@ -1,0 +1,8 @@
+lifecycle: Encoder-only (BERT family)
+main: input emb enc cls
+input start   Input | "[CLS] The movie was [MASK] good [SEP]"
+emb   active  Embeddings + positions
+enc   active  N × encoder blocks | bidirectional self-attention + FFN
+cls   success CLS vector | → classification head
+mask  success Token vectors | → predict MASK = 'very'
+enc > mask

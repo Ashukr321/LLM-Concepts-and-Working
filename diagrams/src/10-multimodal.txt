@@ -1,0 +1,9 @@
+lifecycle: Multimodal LLM
+main: img vit proj llm out
+img  start   Image
+vit  active  Vision encoder | ViT
+proj active  Projector / adapter
+llm  active  LLM decoder
+out  success Text output
+text start   Text tokens
+text > llm

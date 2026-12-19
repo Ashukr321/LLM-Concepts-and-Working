@@ -189,7 +189,15 @@ Patterns used below (see [Fundamentals §6.3](01-llm-fundamentals.md#63-common-a
 
 ### 14.1 Invoice processing (Extract)
 
-```
+<a href="../diagrams/svg/15-invoice-extraction-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/15-invoice-extraction-dark.svg">
+  <img src="../diagrams/svg/15-invoice-extraction-light.svg" alt="Invoice processing (Extract): PDF invoice → OCR or multimodal LLM → LLM with JSON schema → Validate → ERP system">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 PDF invoice ──► (OCR or multimodal LLM) ──► LLM with JSON schema
           {vendor, invoice_no, date, line_items[], total, tax}
                        │
@@ -198,6 +206,8 @@ PDF invoice ──► (OCR or multimodal LLM) ──► LLM with JSON schema
                        │
           pass ──► ERP system        fail ──► human review queue
 ```
+
+</details>
 
 Key ideas: structured output, deterministic validation, human review for exceptions.
 

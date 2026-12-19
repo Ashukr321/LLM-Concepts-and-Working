@@ -1,0 +1,8 @@
+lifecycle: Inside one Transformer block
+main: n1 attn r1 n2 ffn r2
+n1   start   RMSNorm / LayerNorm
+attn active  Masked multi-head self-attention
+r1   active  + residual
+n2   active  RMSNorm / LayerNorm
+ffn  active  Feed-forward network
+r2   success + residual

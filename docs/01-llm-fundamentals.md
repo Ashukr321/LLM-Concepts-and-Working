@@ -32,7 +32,15 @@ It repeats this one token at a time, feeding each new token back in, until it em
 
 ### 3.1 The pipeline at inference time
 
-```
+<a href="../diagrams/svg/01-inference-pipeline-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/01-inference-pipeline-dark.svg">
+  <img src="../diagrams/svg/01-inference-pipeline-light.svg" alt="The pipeline at inference time: Text → Tokenizer → Token IDs → Embeddings → N × Transformer blocks → Logits over vocabulary → Sampling">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 Text ──► Tokenizer ──► Token IDs ──► Embeddings (+ position info)
                                           │
                                           ▼
@@ -50,6 +58,8 @@ Text ──► Tokenizer ──► Token IDs ──► Embeddings (+ position in
                                           │
                                           └──► append & repeat
 ```
+
+</details>
 
 ### 3.2 Step by step
 
@@ -201,7 +211,15 @@ print(response.choices[0].message.content)
 
 **RAG flow**
 
-```
+<a href="../diagrams/svg/01-rag-flow-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/01-rag-flow-dark.svg">
+  <img src="../diagrams/svg/01-rag-flow-light.svg" alt="RAG flow: User question → Embed question → Vector DB → Top-k chunks → Prompt → LLM → Grounded answer">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 User question
      │
      ▼
@@ -213,6 +231,8 @@ Embed question ──► Vector DB (similarity search) ──► Top-k chunks
                                                          ▼
                                 LLM ──► Grounded answer (+ citations)
 ```
+
+</details>
 
 ### 6.4 Production checklist
 

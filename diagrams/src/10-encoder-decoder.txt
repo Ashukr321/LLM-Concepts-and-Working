@@ -1,0 +1,12 @@
+lifecycle: Encoder-decoder (T5 family)
+main: input enc cross ffn out
+input start   Input | "translate English to German: Hello"
+enc   active  Encoder | bidirectional
+cross active  Cross-attention
+ffn   active  FFN
+out   success "Hallo"
+begin start   "<start>"
+dec   active  Decoder | causal self-attention
+enc > cross : keys & values
+begin > dec
+dec > cross

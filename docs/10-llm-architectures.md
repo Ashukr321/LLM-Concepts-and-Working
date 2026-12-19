@@ -17,13 +17,23 @@ All modern LLMs build on the Transformer (see [Transformer Architecture](05-tran
 
 ## 1. Encoder-only (BERT family)
 
-```mermaid
+<a href="../diagrams/svg/10-encoder-only-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-encoder-only-dark.svg">
+  <img src="../diagrams/svg/10-encoder-only-light.svg" alt="Encoder-only (BERT family): Input → Embeddings + positions → N × encoder blocks → CLS vector">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart LR
     A["[CLS] The movie was [MASK] good [SEP]"] --> B[Embeddings + positions]
     B --> C[N × encoder blocks<br/>bidirectional self-attention + FFN]
     C --> D1[CLS vector → classification head]
     C --> D2[token vectors → predict MASK = 'very']
 ```
+
+</details>
 
 **Wiring**
 - Stack of Transformer blocks **without a causal mask**: every token sees every other token (left and right).
@@ -45,7 +55,15 @@ flowchart LR
 
 ## 2. Decoder-only (GPT family): the modern LLM
 
-```mermaid
+<a href="../diagrams/svg/10-decoder-cycle-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-decoder-cycle-dark.svg">
+  <img src="../diagrams/svg/10-decoder-cycle-light.svg" alt="Decoder-only generation loop: The cat sat → Embeddings + RoPE → N × decoder blocks → Logits for next token → 'on', then back to The cat sat">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart LR
     A["The cat sat"] --> B[Embeddings + RoPE]
     B --> C[N × decoder blocks<br/>causal self-attention + FFN]
@@ -53,6 +71,8 @@ flowchart LR
     D --> E["→ 'on'"]
     E -. appended, repeat .-> A
 ```
+
+</details>
 
 **Wiring**
 - Stack of blocks with a **causal mask**: token *i* sees only tokens ≤ *i*.
@@ -86,13 +106,23 @@ flowchart LR
 
 ## 3. Encoder-decoder (T5 family)
 
-```mermaid
+<a href="../diagrams/svg/10-encoder-decoder-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-encoder-decoder-dark.svg">
+  <img src="../diagrams/svg/10-encoder-decoder-light.svg" alt="Encoder-decoder (T5 family): Input → Encoder → Cross-attention → FFN → Hallo">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart LR
     A["translate English to German: Hello"] --> E[Encoder<br/>bidirectional]
     E -->|keys & values| X[Cross-attention]
     D0["<start>"] --> D[Decoder<br/>causal self-attention]
     D --> X --> F[FFN] --> O["Hallo"]
 ```
+
+</details>
 
 **Wiring**
 - **Encoder**: bidirectional, reads the full input once.
@@ -122,7 +152,15 @@ flowchart LR
 
 ## 4. Mixture of Experts (MoE)
 
-```mermaid
+<a href="../diagrams/svg/10-moe-routing-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-moe-routing-dark.svg">
+  <img src="../diagrams/svg/10-moe-routing-light.svg" alt="Mixture of Experts routing: Token vector after attention → Router → Expert 2 FFN → Weighted sum → Output to next layer">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart TB
     T[Token vector after attention] --> R{Router}
     R -->|weight 0.7| E2[Expert 2 FFN]
@@ -133,6 +171,8 @@ flowchart TB
     E5 --> S
     S --> O[Output to next layer]
 ```
+
+</details>
 
 **Wiring**
 - Replace the single FFN in some/all blocks with **N expert FFNs** plus a small **router** (gating network).
@@ -160,7 +200,15 @@ You get the **knowledge capacity** of a huge model at roughly the **compute cost
 
 ## 5. Multimodal LLMs
 
-```mermaid
+<a href="../diagrams/svg/10-multimodal-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-multimodal-dark.svg">
+  <img src="../diagrams/svg/10-multimodal-light.svg" alt="Multimodal LLM: Image → Vision encoder → Projector / adapter → LLM decoder → Text output">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart LR
     I[Image] --> V[Vision encoder<br/>ViT]
     V --> P[Projector / adapter]
@@ -168,6 +216,8 @@ flowchart LR
     T[Text tokens] --> L
     L --> O[Text output]
 ```
+
+</details>
 
 **Common designs**
 

@@ -1,0 +1,10 @@
+lifecycle: Invoice processing (Extract)
+main: pdf ocr llm validate erp
+pdf      start    PDF invoice
+ocr      active   OCR or multimodal LLM
+llm      active   LLM with JSON schema | vendor, date, line items, total
+validate decision Validate | schema, totals, vendor
+erp      success  ERP system
+review   waiting  Human review queue
+validate > erp : pass
+validate > review : fail

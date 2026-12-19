@@ -1,0 +1,75 @@
+architecture: LLM Concepts and Working
+hub  external LLM Concepts and Working | 15 chapters
+start cloud   Start here | chapters 1–3
+inside cloud  How it works inside | deep dives 4–10
+practice cloud In practice | deep dives 11–15
+s01 frontend 1 · LLM Fundamentals
+s02 frontend 2 · Key Terminology
+s03 frontend 3 · Interview Questions
+s04 backend  4 · Tokenization
+s05 backend  5 · Transformer Architecture
+s06 backend  6 · Positional Encoding & Long Context
+s07 backend  7 · How LLMs Are Trained
+s08 backend  8 · Decoding Strategies
+s09 backend  9 · Reasoning Models
+s10 backend  10 · LLM Architectures in Detail
+s11 database 11 · Efficiency
+s12 database 12 · Evaluation & Benchmarks
+s13 database 13 · History & Evolution
+s14 database 14 · Limitations
+s15 database 15 · Applications of LLMs
+hub > start [right left]
+hub > inside [right left]
+hub > practice [right left]
+start > s01 [right left]
+start > s02 [right left]
+start > s03 [right left]
+inside > s04 [right left]
+inside > s05 [right left]
+inside > s06 [right left]
+inside > s07 [right left]
+inside > s08 [right left]
+inside > s09 [right left]
+inside > s10 [right left]
+practice > s11 [right left]
+practice > s12 [right left]
+practice > s13 [right left]
+practice > s14 [right left]
+practice > s15 [right left]
+doc s01: docs/01-llm-fundamentals.md
+doc s02: docs/02-key-terminology.md
+doc s03: docs/03-interview-questions.md
+doc s04: docs/04-tokenization.md
+doc s05: docs/05-transformer-architecture.md
+doc s06: docs/06-positional-encoding-and-long-context.md
+doc s07: docs/07-how-llms-are-trained.md
+doc s08: docs/08-decoding-strategies.md
+doc s09: docs/09-reasoning-models.md
+doc s10: docs/10-llm-architectures.md
+doc s11: docs/11-efficiency.md
+doc s12: docs/12-evaluation-and-benchmarks.md
+doc s13: docs/13-history-and-evolution.md
+doc s14: docs/14-limitations.md
+doc s15: docs/15-applications.md
+pos hub: 30 404 240 60
+pos start: 340 86 230 56
+pos inside: 340 406 230 56
+pos practice: 340 786 230 56
+pos s01: 660 30 330 48
+pos s02: 660 90 330 48
+pos s03: 660 150 330 48
+pos s04: 660 230 330 48
+pos s05: 660 290 330 48
+pos s06: 660 350 330 48
+pos s07: 660 410 330 48
+pos s08: 660 470 330 48
+pos s09: 660 530 330 48
+pos s10: 660 590 330 48
+pos s11: 660 670 330 48
+pos s12: 660 730 330 48
+pos s13: 660 790 330 48
+pos s14: 660 850 330 48
+pos s15: 660 910 330 48
+icon none: hub start inside practice
+icon doc: s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s14 s15
+legend: hidden

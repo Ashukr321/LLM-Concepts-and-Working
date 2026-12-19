@@ -1,0 +1,9 @@
+lifecycle: Transformer: the big picture
+main: input tok emb blocks norm logits softmax
+input   start   Input text
+tok     active  Tokenizer
+emb     active  Token embeddings | + positional information
+blocks  active  Transformer block × N | see the block below
+norm    active  Final norm
+logits  active  Linear layer to vocabulary | logits
+softmax success Softmax | next-token probabilities

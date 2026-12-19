@@ -8,7 +8,20 @@ Almost every modern LLM (GPT, Claude, Gemini, Llama, Mistral, Qwen, DeepSeek) is
 
 ## 1. The big picture
 
-```mermaid
+<a href="../diagrams/svg/05-transformer-overview-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/05-transformer-overview-dark.svg">
+  <img src="../diagrams/svg/05-transformer-overview-light.svg" alt="Transformer: the big picture: Input text → Tokenizer → Token embeddings → Transformer block × N → Final norm → Linear layer to vocabulary → Softmax">
+</picture></a>
+
+<a href="../diagrams/svg/05-transformer-block-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/05-transformer-block-dark.svg">
+  <img src="../diagrams/svg/05-transformer-block-light.svg" alt="Inside one Transformer block: RMSNorm / LayerNorm → Masked multi-head self-attention → + residual → RMSNorm / LayerNorm → Feed-forward network → + residual">
+</picture></a>
+
+<details>
+<summary>Text version</summary>
+
+```text
 flowchart TB
     A[Input text] --> B[Tokenizer]
     B --> C[Token embeddings]
@@ -28,6 +41,8 @@ flowchart TB
     F --> G[Linear layer to vocabulary: logits]
     G --> H[Softmax: next-token probabilities]
 ```
+
+</details>
 
 Key sizes (example: a 7B-class model):
 
