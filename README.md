@@ -1,0 +1,40 @@
+# LLM Concepts and Working
+
+A practical guide to Large Language Models for software engineers: what they are, how they work, where they are used, and how to prepare for LLM interviews.
+
+## Contents
+
+| # | Topic | What you'll learn |
+|---|---|---|
+| 1 | [LLM Fundamentals](docs/01-llm-fundamentals.md) | What an LLM is, how it works (tokens, Transformer, attention, training), real-world applications, famous LLMs in the market, and how software engineers can use them (APIs, RAG, tools, agents, production checklist) |
+| 2 | [Key Terminology](docs/02-key-terminology.md) | Glossary of LLM terms: core concepts, training, inference, prompting, RAG/agents, safety and evaluation |
+| 3 | [Interview Questions](docs/03-interview-questions.md) | 35+ questions with answers, from basics to system design, plus quick-fire Q&A and interview tips |
+
+### Deep dives
+
+| # | Topic | What you'll learn |
+|---|---|---|
+| 4 | [Tokenization](docs/04-tokenization.md) | BPE step by step, special tokens, why non-English and code cost more, tokenizer quirks |
+| 5 | [Transformer Architecture](docs/05-transformer-architecture.md) | Embeddings, self-attention with a worked example, multi-head, FFN, norms, KV cache, parameter counting |
+| 6 | [Positional Encoding & Long Context](docs/06-positional-encoding-and-long-context.md) | Sinusoidal, RoPE, ALiBi, context extension, "lost in the middle", long context vs RAG |
+| 7 | [How LLMs Are Trained](docs/07-how-llms-are-trained.md) | Data pipeline, pre-training loss, scaling laws, SFT, RLHF, DPO, Constitutional AI, reasoning RL |
+| 8 | [Decoding Strategies](docs/08-decoding-strategies.md) | Greedy, beam, temperature, top-k, top-p, min-p, constrained and speculative decoding |
+| 9 | [Reasoning Models](docs/09-reasoning-models.md) | Chain-of-thought, self-consistency, thinking models, test-time compute |
+| 10 | [LLM Architectures in Detail](docs/10-llm-architectures.md) | Encoder-only, decoder-only, encoder-decoder, MoE, multimodal, state-space, small and embedding models |
+| 11 | [Efficiency](docs/11-efficiency.md) | Memory math, quantization, distillation, pruning, FlashAttention, PagedAttention, serving stacks |
+| 12 | [Evaluation & Benchmarks](docs/12-evaluation-and-benchmarks.md) | Perplexity, MMLU, SWE-bench and more, Chatbot Arena, LLM-as-a-judge, contamination |
+| 13 | [History & Evolution](docs/13-history-and-evolution.md) | n-grams → RNNs → attention → the Transformer story → GPT/BERT → ChatGPT → reasoning models; must-read papers |
+| 14 | [Limitations](docs/14-limitations.md) | Hallucination, cutoff, reasoning limits, bias, sycophancy, security, interpretability |
+| 15 | [Applications of LLMs](docs/15-applications.md) | Industry by industry (software, support, healthcare, finance, legal, education...), patterns used, case studies, when not to use an LLM |
+
+## Suggested reading order
+
+1. Read **Fundamentals** for the big picture, then **History & Evolution** for how we got here.
+2. Go through deep dives **4 → 10** to understand how an LLM works inside.
+3. Read **11 → 15** for efficiency, evaluation, limitations, and real-world applications.
+4. Keep **Key Terminology** open as a reference.
+5. Practice with **Interview Questions** (each deep dive also ends with its own questions).
+
+## License
+
+See [LICENSE](LICENSE).
