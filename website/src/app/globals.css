@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+  --accent: #7c3aed;
+}
+.dark {
+  color-scheme: dark;
+  --accent: #a78bfa;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* keep anchored headings below the sticky top bar */
+}
+
+.prose {
+  --tw-prose-links: var(--accent);
+  --tw-prose-invert-links: var(--accent);
+}
+.prose :where(h2, h3, h4) {
+  scroll-margin-top: 4.5rem;
+}
+.prose details {
+  @apply my-3 rounded-lg border border-neutral-200 px-4 py-2 dark:border-neutral-800;
+}
+/* local images open in the zoom viewer */
+.prose img:not([src^="http"]) {
+  cursor: zoom-in;
+}
+.prose summary {
+  @apply cursor-pointer;
+}
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre code)) {
+  @apply rounded bg-neutral-100 px-1 py-0.5 font-normal dark:bg-neutral-800;
+}
+
+/* cmdk palette */
+[cmdk-overlay] {
+  @apply fixed inset-0 z-50 bg-black/60;
+}
+[cmdk-dialog] {
+  @apply fixed top-[12vh] left-1/2 z-50 w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900;
+}
+[cmdk-input] {
+  @apply w-full border-b border-neutral-200 bg-transparent px-4 py-3 text-base outline-none placeholder:text-neutral-400 dark:border-neutral-800;
+}
+[cmdk-list] {
+  @apply max-h-[60vh] overflow-y-auto p-2;
+}
+[cmdk-group-heading] {
+  @apply px-2 pt-2 pb-1 text-xs font-medium tracking-wide text-neutral-500 uppercase;
+}
+[cmdk-item] {
+  @apply flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm;
+}
+[cmdk-item][data-selected="true"] {
+  @apply bg-neutral-100 dark:bg-neutral-800;
+}
+[cmdk-empty] {
+  @apply px-4 py-8 text-center text-sm text-neutral-500;
+}
