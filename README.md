@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="LLM Concepts and Working: a practical guide to Large Language Models" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/docs-15%20chapters-7dd3fc" alt="15 chapters">
+  <img src="https://img.shields.io/badge/interview%20questions-100%2B-a78bfa" alt="100+ interview questions">
+  <img src="https://img.shields.io/badge/level-beginner%20→%20advanced-f472b6" alt="Beginner to advanced">
+</p>
+
 # LLM Concepts and Working
 
 A practical guide to Large Language Models for software engineers: what they are, how they work, where they are used, and how to prepare for LLM interviews.
